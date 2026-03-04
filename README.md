@@ -1,4 +1,4 @@
-# Postman Clone
+# FicamerMan
 
 Una pequeña aplicación web que permite enviar peticiones HTTP a cualquier URL, similar a Postman.
 
