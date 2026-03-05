@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Postman Clone</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="app-container">
+      <!-- Left sidebar: collections & saved endpoints -->
+      <div class="sidebar">
+        <!-- New button and search -->
+        <div class="sidebar-header">
+          <button class="new-btn" id="newBtn">
+            <span class="new-icon">+</span> New
+          </button>
+          <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search collections..." />
+            <span class="search-icon">🔍</span>
+          </div>
+        </div>
+
+        <!-- Collections section -->
+        <div class="sidebar-section">
+          <div class="section-header">
+            <span class="section-title">Collections</span>
+          </div>
+          <div class="collections-list" id="collectionsList">
+            <!-- Collections will be rendered here -->
+          </div>
+        </div>
+
+        <!-- Environments section -->
+        <div class="sidebar-section environments-section">
+          <div class="section-header">
+            <span class="section-title">Environments</span>
+            <select id="environmentSelect" class="environment-dropdown">
+              <option value="">No Environment</option>
+            </select>
+          </div>
+          <div class="environments-list" id="environmentsList">
+            <!-- Environments will be rendered here -->
+          </div>
+        </div>
+
+        <!-- Save endpoint section -->
+        <div class="save-endpoint-bar">
+          <input type="text" id="endpointName" placeholder="Request name (optional)" />
+          <button id="saveEndpointBtn">Save</button>
+        </div>
+
+        <!-- Import CURL section -->
+        <div class="import-curl-bar">
+          <input type="text" id="curlInput" placeholder="Paste CURL to import..." />
+          <button id="importCurlBtn" title="Import CURL">⬇</button>
+        </div>
+      </div>
+
+      <!-- Right main area: request builder & response -->
+      <div class="main">
+        <!-- Current endpoint info -->
+        <div class="current-endpoint-info" id="currentEndpointInfo">
+          <span class="endpoint-info-collection" id="endpointCollection"></span>
+          <span class="endpoint-info-name" id="endpointNameDisplay"></span>
+        </div>
+
+        <div class="main-header">
+          <div class="request-bar">
+            <select id="method">
+              <option>GET</option>
+              <option>POST</option>
+              <option>PUT</option>
+              <option>DELETE</option>
+              <option>PATCH</option>
+              <option>HEAD</option>
+            </select>
+            <input type="text" id="url" placeholder="Enter request URL" />
+            <button id="sendBtn">Send</button>
+            <button id="saveCurrentBtn" class="secondary">Save</button>
+          </div>
+        </div>
+
+        <!-- Tabs for request sections -->
+        <div class="tabs">
+          <button class="tab active" data-target="paramsTab">Params</button>
+          <button class="tab" data-target="headersTab">Headers</button>
+          <button class="tab" data-target="bodyTab">Body</button>
+          <button class="tab" data-target="envTab">Environment</button>
+        </div>
+        
+        <!-- Environment Variables Panel -->
+        <div id="envTab" class="tab-content">
+          <div class="env-panel">
+            <div class="env-panel-header">
+              <span id="envPanelTitle">Select an environment</span>
+            </div>
+            <div class="env-panel-content">
+              <table class="env-vars-table">
+                <thead>
+                  <tr>
+                    <th style="width: 30px;"></th>
+                    <th>Key</th>
+                    <th>Value</th>
+                    <th style="width: 30px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="envVarsTableBody">
+                </tbody>
+              </table>
+              <div class="env-panel-actions">
+                <button id="addEnvVarBtn" class="env-add-var-btn">+ Add Variable</button>
+                <button id="saveEnvVarBtn" class="env-save-var-btn">Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Params Tab -->
+        <div id="paramsTab" class="tab-content">
+          <div class="params-container">
+            <table class="params-table">
+              <thead>
+                <tr>
+                  <th style="width: 30px;"></th>
+                  <th>Key</th>
+                  <th>Value</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody id="paramsTableBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Headers Tab -->
+        <div id="headersTab" class="tab-content">
+          <div class="headers-container">
+            <table class="headers-table">
+              <thead>
+                <tr>
+                  <th style="width: 30px;"></th>
+                  <th>Key</th>
+                  <th>Value</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody id="headersTableBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Body Tab -->
+        <div id="bodyTab" class="tab-content">
+          <div class="body-options">
+            <label style="display:flex;align-items:center;gap:4px;">
+              <input type="radio" name="bodyType" value="none" checked /> none
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;">
+              <input type="radio" name="bodyType" value="json" /> JSON
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;">
+              <input type="radio" name="bodyType" value="text" /> text
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;">
+              <input type="radio" name="bodyType" value="xml" /> XML
+            </label>
+            <label style="display:flex;align-items:center;gap:4px;">
+              <input type="radio" name="bodyType" value="formdata" /> form-data
+            </label>
+          </div>
+          <textarea id="body" placeholder='{"key": "value"}'></textarea>
+        </div>
+
+        <!-- Response section -->
+        <div class="response-section">
+          <div class="response-header">
+            <span class="response-title">Response</span>
+          </div>
+          <span id="statusLine" class="response-status"></span>
+          <pre id="responseBody"></pre>
+        </div>
+      </div>
+    </div>
+
+  <script src="script.js"></script>
+  
+  <!-- Modal overlay -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div id="modalMessage"></div>
+      <input type="text" id="modalInput" class="hidden" placeholder="New name" />
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="secondary">Cancel</button>
+        <button id="modalOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context Menu -->
+  <div id="contextMenu" class="context-menu hidden">
+    <ul>
+      <li data-action="rename">Rename</li>
+      <li data-action="duplicate">Duplicate</li>
+      <li data-action="export">Export</li>
+      <li class="divider"></li>
+      <li data-action="delete" class="danger">Delete</li>
+    </ul>
+  </div>
+</body>
+</html>

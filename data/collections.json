@@ -1,0 +1,36 @@
+{
+  "dsadsa": [
+    {
+      "url": "https://jsonplaceholder.typicode.com/users",
+      "method": "GET",
+      "headers": {},
+      "body": "",
+      "name": "https://jsonplaceholder.typicode.com/users"
+    },
+    {
+      "url": "http://localhost:3000/temp",
+      "method": "POST",
+      "headers": {},
+      "body": "{\"temperature\": 28.5}",
+      "name": "http://localhost:3000/temp"
+    },
+    {
+      "url": "https://jsonplaceholder.typicode.com/users",
+      "method": "GET",
+      "headers": {
+        "xd": "xd"
+      },
+      "body": "",
+      "name": "https://jsonplaceholder.typicode.com/users"
+    }
+  ],
+  "New Collection 1772613852462": [
+    {
+      "url": "http://localhost:3000/temp",
+      "method": "POST",
+      "headers": {},
+      "body": "{\"temperature\": 28.5}",
+      "name": "http://localhost:3000/temp"
+    }
+  ]
+}

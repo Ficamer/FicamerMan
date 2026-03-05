@@ -1,0 +1,19 @@
+{
+  "name": "postman-clone",
+  "version": "1.0.0",
+  "description": "A simple webapp similar to Postman for making HTTP requests.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^28.2.0",
+    "express": "^4.18.2",
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "electron-packager": "^17.1.2"
+  }
+}
